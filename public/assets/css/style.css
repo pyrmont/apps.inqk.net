@@ -928,6 +928,22 @@ video {
   box-shadow: 0 0 0 1px #dad2c3;
 }
 
+.bg-bidewell-paper {
+  background-color: #f7f1e3;
+}
+
+.bg-bidewell-navy {
+  background-color: #121633;
+}
+
+.border-bidewell-hairline {
+  border-color: #d9ccad;
+}
+
+.ring-bidewell-hairline {
+  box-shadow: 0 0 0 1px #d9ccad;
+}
+
 .p-1 {
   padding: 0.25rem;
 }
@@ -1098,6 +1114,14 @@ video {
 
 .text-reportage-vermilion {
   color: #c4481a;
+}
+
+.text-bidewell-navy {
+  color: #121633;
+}
+
+.text-bidewell-amber {
+  color: #ee7f22;
 }
 
 .font-serif {
