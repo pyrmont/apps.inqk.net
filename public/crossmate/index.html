@@ -4,9 +4,9 @@
     <title>Crossmate - apps.inqk.net</title>
     <meta name="viewport" content="width=device-width, user-scalable=no">
     <meta name="apple-itunes-app" content="app-id=6762076141">
-    <meta property="og:title" content="Crossmate for iPhone and iPad">
+    <meta property="og:title" content="Crossmate for iPhone, iPad and Mac">
     <meta property="og:type" content="website">
-    <meta property="og:description" content="Crossmate is a collaborative crossword app for iPhone and iPad. Solve puzzles by yourself or with a friend.">
+    <meta property="og:description" content="Crossmate is a collaborative crossword app for iPhone, iPad and Mac. Solve puzzles by yourself or with a friend.">
     <meta property="og:url" content="https://apps.inqk.net/crossmate/">
     <meta property="og:image" content="https://apps.inqk.net/assets/images/crossmate-opengraph.png">
     <meta property="og:image:alt" content="The Crossmate logo">
@@ -14,6 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="stylesheet" type="text/css" href="/assets/css/style.css?ver=22" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/devices.css?ver=12" />
   </head>
   <body class="mx-5 bg-crossmate-page">
     <div class="container mt-20 mb-5 md:max-w-4xl md:mx-auto">
@@ -30,25 +31,41 @@
           </h2>
         </div>
       </div>
-      <div class="mt-20 md:flex md:items-center">
-        <div class="flex items-center justify-center">
-          <div class="relative">
-            <div class="h-6 w-0.5 rounded-l-sm bg-crossmate-blue absolute -left-0.5 top-16"></div>
-            <div class="h-8 w-0.5 rounded-l-sm bg-crossmate-blue absolute -left-0.5 top-28"></div>
-            <div class="h-8 w-0.5 rounded-l-sm bg-crossmate-blue absolute -left-0.5 top-40"></div>
-            <div class="h-auto w-64 bg-crossmate-blue rounded-4xl p-1 overflow-hidden">
-              <div class="h-full w-full bg-black rounded-3.5xl overflow-hidden p-2 relative">
-                <img class="rounded-2.5xl" src="/assets/images/crossmate-screenshot@1x.png?ver=1" srcset="/assets/images/crossmate-screenshot@2x.png?ver=1 2x, /assets/images/crossmate-screenshot@3x.png?ver=1 3x" alt="App Screenshot" title="Crossmate on iPhone"/>
+      <div class="device-switcher">
+        <div role="radiogroup" aria-label="Show Crossmate on">
+          <input type="radio" name="device" id="show-iphone" value="iphone" checked><label for="show-iphone">iPhone</label>
+          <input type="radio" name="device" id="show-ipad" value="ipad"><label for="show-ipad">iPad</label>
+          <input type="radio" name="device" id="show-mac" value="mac"><label for="show-mac">Mac</label>
+        </div>
+      </div>
+      <div class="devices">
+        <div class="devices-showcase">
+          <div class="devices-stage">
+            <div class="device">
+              <div class="device-frame">
+                <div class="device-button left" style="height: 24px; top: 64px"></div>
+                <div class="device-button left" style="height: 32px; top: 112px"></div>
+                <div class="device-button left" style="height: 32px; top: 160px"></div>
+                <div class="device-button right" style="height: 56px; top: 128px"></div>
+                <div class="device-body">
+                  <div class="device-bezel">
+                    <div class="device-screen">
+                      <img class="device-shot" data-for="iphone" src="/assets/images/crossmate-screenshot@1x.png?ver=2" srcset="/assets/images/crossmate-screenshot@2x.png?ver=2 2x, /assets/images/crossmate-screenshot@3x.png?ver=2 3x" alt="Crossmate on iPhone" title="Crossmate on iPhone">
+                      <img class="device-shot" data-for="ipad" src="/assets/images/crossmate-screenshot-ipad@1x.png?ver=2" srcset="/assets/images/crossmate-screenshot-ipad@2x.png?ver=2 2x, /assets/images/crossmate-screenshot-ipad@3x.png?ver=2 3x" alt="Crossmate on iPad" title="Crossmate on iPad">
+                      <img class="device-shot" data-for="mac" src="/assets/images/crossmate-screenshot-mac@1x.png?ver=2" srcset="/assets/images/crossmate-screenshot-mac@2x.png?ver=2 2x, /assets/images/crossmate-screenshot-mac@3x.png?ver=2 3x" alt="Crossmate on Mac" title="Crossmate on Mac">
+                    </div>
+                  </div>
+                </div>
               </div>
+              <div class="device-base"></div>
             </div>
-            <div class="h-14 w-0.5 rounded-l-sm bg-crossmate-blue absolute -right-0.5 top-32"></div>
           </div>
         </div>
-        <div class="mt-20 md:mt-0 md:ml-10">
+        <div class="devices-copy">
           <ol class="font-light leading-normal text-3xl">
             <li class="mb-10">
               <span class="font-semibold mr-2">What?</span> Crossmate is a collaborative crossword
-              app for iPhone and iPad. It supports importing Across Lite and XD files.
+              app for iPhone, iPad and Mac. It supports importing Across Lite and XD files.
             </li>
             <li class="mb-10">
               <span class="font-semibold mr-2">Why?</span> Multiplayer crosswords should exist and
@@ -65,7 +82,7 @@
           How does collaboration work&hellip;
         </h3>
         <p class="mb-5">
-          Crossmate uses iCloud to sync shared game state. Play across your iPhone and iPad without
+          Crossmate uses iCloud to sync shared game state. Play across your iPhone, iPad and Mac without
           needing a separate account (or giving me your personal information). Invite a friend with
           an iCloud account to a puzzle and fill the grid together. No need to pass screenshots back
           and forth.
@@ -102,7 +119,7 @@
           <img class="inline-block w-48" src="/assets/images/app-store-badge.svg?ver=1" alt="App Store Download Badge" title="Download on the App Store"/>
         </a>
         <p class="font-light mt-5 text-sm">
-          The Apple logo, App Store, iPhone, iPad and iCloud are trade marks of Apple Inc.
+          The Apple logo, App Store, iPhone, iPad, Mac and iCloud are trade marks of Apple Inc.
           in the U.S. and other countries.
         </p>
       </div>
