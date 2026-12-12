@@ -13,6 +13,21 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="stylesheet" type="text/css" href="/assets/css/style.css?ver=22" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/devices.css?ver=12" />
+    <style>
+      .devices,
+      .device-switcher {
+        --device-colour: #121633;
+        --device-accent: #ee7f22;
+        --device-label: #121633;
+        --device-band: #f4b54b;
+      }
+      .device-switcher {
+        --device-colour: color-mix(in srgb, #f4b54b 70%, #fff);
+        --device-accent: #121633;
+        --device-selected-label: #121633;
+      }
+    </style>
   </head>
   <body class="mx-5 bg-bidewell-paper text-bidewell-navy">
     <div class="container mt-20 mb-5 md:max-w-4xl md:mx-auto">
@@ -29,21 +44,35 @@
           </h2>
         </div>
       </div>
-      <div class="mt-20 md:flex md:items-center">
-        <div class="flex items-center justify-center">
-          <div class="relative">
-            <div class="h-6 w-0.5 rounded-l-sm bg-bidewell-navy absolute -left-0.5 top-16"></div>
-            <div class="h-8 w-0.5 rounded-l-sm bg-bidewell-navy absolute -left-0.5 top-28"></div>
-            <div class="h-8 w-0.5 rounded-l-sm bg-bidewell-navy absolute -left-0.5 top-40"></div>
-            <div class="h-auto w-64 bg-bidewell-navy rounded-4xl p-1 overflow-hidden">
-              <div class="h-full w-full bg-black rounded-3.5xl overflow-hidden p-2 relative">
-                <img class="rounded-2.5xl" src="/assets/images/bidewell-screenshot@1x.png?ver=1" srcset="/assets/images/bidewell-screenshot@2x.png?ver=1 2x, /assets/images/bidewell-screenshot@3x.png?ver=1 3x" alt="App Screenshot" title="Bidewell on iPhone"/>
+      <div class="device-switcher">
+        <div role="radiogroup" aria-label="Show Bidewell on">
+          <input type="radio" name="device" id="show-iphone" value="iphone" checked><label for="show-iphone">iPhone</label>
+          <input type="radio" name="device" id="show-watch" value="watch"><label for="show-watch">Watch</label>
+        </div>
+      </div>
+      <div class="devices">
+        <div class="devices-showcase">
+          <div class="devices-stage">
+            <div class="device">
+              <div class="device-frame">
+                <div class="device-button left" style="height: 24px; top: 64px"></div>
+                <div class="device-button left" style="height: 32px; top: 112px"></div>
+                <div class="device-button left" style="height: 32px; top: 160px"></div>
+                <div class="device-button right" style="height: 56px; top: 128px"></div>
+                <div class="device-body">
+                  <div class="device-bezel">
+                    <div class="device-screen">
+                      <img class="device-shot" data-for="iphone" src="/assets/images/bidewell-screenshot@1x.png?ver=2" srcset="/assets/images/bidewell-screenshot@2x.png?ver=2 2x, /assets/images/bidewell-screenshot@3x.png?ver=2 3x" alt="Bidewell on iPhone" title="Bidewell on iPhone">
+                      <img class="device-shot" data-for="watch" src="/assets/images/bidewell-screenshot-watch@1x.png?ver=2" srcset="/assets/images/bidewell-screenshot-watch@2x.png?ver=2 2x" alt="Bidewell on Apple Watch" title="Bidewell on Apple Watch">
+                    </div>
+                  </div>
+                </div>
               </div>
+              <div class="device-base"></div>
             </div>
-            <div class="h-14 w-0.5 rounded-l-sm bg-bidewell-navy absolute -right-0.5 top-32"></div>
           </div>
         </div>
-        <div class="mt-20 md:mt-0 md:ml-10">
+        <div class="devices-copy">
           <ol class="font-light leading-normal text-3xl">
             <li class="mb-10">
               <span class="font-semibold mr-2">What?</span> Bidewell is an intermittent fasting

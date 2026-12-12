@@ -9,7 +9,10 @@
  *
  * Set --device-colour and --device-accent on .devices and .device-switcher.
  * On a dark page, also set --device-track and --device-label for the
- * switcher's background and unselected text. --device-band sets the colour
+ * switcher's background and unselected text. Set --device-selected-label
+ * for the selected text if white is too light on --device-colour. Set
+ * --device-colour on .device-switcher alone to give the switcher a
+ * different colour from the frame. --device-band sets the colour
  * of the Watch band and --device-base the colour of the MacBook's base.
  */
 
@@ -19,6 +22,7 @@
   --device-accent: #ff6d75;
   --device-track: rgba(255, 255, 255, .7);
   --device-label: #1b1c1f;
+  --device-selected-label: #fff;
   --device-band: color-mix(in srgb, var(--device-colour), #000 25%);
   --device-base: var(--device-colour);
   --device-ease: cubic-bezier(.45, 0, .2, 1);
@@ -53,7 +57,7 @@
 }
 .device-switcher input:checked + label {
   background: var(--device-colour);
-  color: #fff;
+  color: var(--device-selected-label);
 }
 .device-switcher input:focus-visible + label {
   outline: 2px solid var(--device-accent);
@@ -278,12 +282,38 @@
   width: 150px;
   height: 80px;
   margin: 0 auto;
-  background: var(--device-band);
+  /* Depth only: the long edges darken where the strap rounds over, and
+     each strap darkens towards its far end, where it curves away round
+     the wrist. The case's shadow falls where the strap meets it (the first
+     16px are hidden behind the case). The shadows are darker tones of the
+     strap's own colour (same hue and chroma, lower lightness), not black,
+     so they don't turn muddy. Browsers without relative colour syntax show
+     a flat strap. */
+  --device-band-shade: oklch(from var(--device-band) calc(l - .05) c h);
+  --device-band-deep: oklch(from var(--device-band) calc(l - .09) c h);
+  --device-band-sides: linear-gradient(90deg,
+    var(--device-band-shade), transparent 14%,
+    transparent 86%, var(--device-band-shade));
+  --device-band-curve: transparent 16px, var(--device-band-shade) 16px,
+    transparent 26px, transparent 40%, var(--device-band-deep);
+  background-color: var(--device-band);
   opacity: 0;
   transition: opacity var(--device-dur) var(--device-ease);
 }
-.device-body::before { bottom: 100%; margin-bottom: -16px; border-radius: 1.5rem 1.5rem 0 0; }
-.device-body::after { top: 100%; margin-top: -16px; border-radius: 0 0 1.5rem 1.5rem; }
+.device-body::before {
+  bottom: 100%;
+  margin-bottom: -16px;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background-image: var(--device-band-sides),
+                    linear-gradient(to top, var(--device-band-curve));
+}
+.device-body::after {
+  top: 100%;
+  margin-top: -16px;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background-image: var(--device-band-sides),
+                    linear-gradient(to bottom, var(--device-band-curve));
+}
 .device-frame::before,
 .device-frame::after {
   content: "";
