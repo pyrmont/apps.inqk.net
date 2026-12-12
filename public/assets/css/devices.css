@@ -1,0 +1,332 @@
+/*
+ * Device showcase: a frame that changes shape between iPhone, iPad and Mac,
+ * with a text column beside it.
+ *
+ * Markup: radio inputs (values iphone, ipad, mac, watch) inside
+ * .device-switcher,
+ * followed by a sibling .devices. No JavaScript: the checked input selects
+ * the device with :has().
+ *
+ * Set --device-colour and --device-accent on .devices and .device-switcher.
+ * On a dark page, also set --device-track and --device-label for the
+ * switcher's background and unselected text. --device-band sets the colour
+ * of the Watch band and --device-base the colour of the MacBook's base.
+ */
+
+.devices,
+.device-switcher {
+  --device-colour: #6db0f2;
+  --device-accent: #ff6d75;
+  --device-track: rgba(255, 255, 255, .7);
+  --device-label: #1b1c1f;
+  --device-band: color-mix(in srgb, var(--device-colour), #000 25%);
+  --device-base: var(--device-colour);
+  --device-ease: cubic-bezier(.45, 0, .2, 1);
+  --device-dur: 550ms;
+}
+
+/* Switcher */
+
+.device-switcher {
+  margin-top: 3rem;
+  text-align: center;
+}
+.device-switcher [role="radiogroup"] {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--device-track);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--device-colour) 35%, transparent);
+}
+.device-switcher input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.device-switcher label {
+  cursor: pointer;
+  font-size: .95rem;
+  padding: .35rem 1rem;
+  border-radius: 999px;
+  color: var(--device-label);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.device-switcher input:checked + label {
+  background: var(--device-colour);
+  color: #fff;
+}
+.device-switcher input:focus-visible + label {
+  outline: 2px solid var(--device-accent);
+  outline-offset: 2px;
+}
+
+/* Layout: stacked by default, side by side on wide screens */
+
+.devices {
+  position: relative;
+  margin-top: 2.5rem;
+}
+.devices-showcase {
+  position: relative;
+  z-index: 1;
+}
+/* Stacked: the stage's height follows the device, so the text below moves
+   up and down as the frame changes shape. */
+.devices-stage {
+  padding: 0 20px 14px; /* room for the MacBook base */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: padding var(--device-dur) var(--device-ease);
+}
+/* Room for the Watch bands, which are outside the frame's box */
+.device-switcher:has([value="watch"]:checked) ~ .devices .devices-stage {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.devices-copy {
+  margin-top: 3rem;
+}
+
+@media (min-width: 1100px) {
+  /* Wider than the page's 4xl container, so the Mac fits beside the text */
+  .devices {
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    margin-left: -64px;
+    margin-right: -64px;
+  }
+  .devices-showcase {
+    flex: 0 0 auto;
+  }
+  /* Side by side: a fixed height, so nothing moves vertically when
+     switching */
+  .devices-stage,
+  .device-switcher:has([value="watch"]:checked) ~ .devices .devices-stage {
+    height: 560px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  /* The text width changes once per switch, not continuously: at the start
+     when the device grows, at the end when it shrinks. The text is as wide
+     as the narrower of width (which changes at once) and max-width (which
+     changes after the device animation). */
+  .devices-copy {
+    --col: 296px; /* device width + stage padding */
+    flex: 0 0 auto;
+    width: calc(100% - var(--col) - 2rem);
+    max-width: calc(100% - var(--col) - 2rem);
+    margin: 0 0 0 auto;
+    transition: max-width 0s linear var(--device-dur);
+  }
+  .device-switcher:has([value="ipad"]:checked) ~ .devices .devices-copy { --col: 420px; }
+  .device-switcher:has([value="mac"]:checked) ~ .devices .devices-copy { --col: 500px; }
+  .device-switcher:has([value="watch"]:checked) ~ .devices .devices-copy { --col: 280px; }
+}
+
+/* Narrow screens: shrink only the devices wider than the screen, by
+   multiplying their dimensions by --device-scale rather than with a
+   transform. The frame's shape animates as layout on the main thread; a
+   transform animates on the compositor, which on ProMotion screens can run
+   at 120 Hz while layout runs near 60 Hz, and the mismatch shows as a
+   stutter. */
+@media (max-width: 599px) {
+  .device-switcher:has([value="ipad"]:checked) ~ .devices .device { --device-scale: .8; }
+  .device-switcher:has([value="mac"]:checked) ~ .devices .device { --device-scale: .64; }
+}
+@media (max-width: 399px) {
+  .device-switcher:has([value="ipad"]:checked) ~ .devices .device { --device-scale: .7; }
+  .device-switcher:has([value="mac"]:checked) ~ .devices .device { --device-scale: .55; }
+}
+
+/* Frame */
+
+.device {
+  --device-scale: 1;
+  position: relative;
+}
+.device-frame {
+  position: relative;
+}
+.device-body {
+  position: relative; /* for the Watch bands */
+  background: var(--device-colour);
+  padding: calc(4px * var(--device-scale));
+  width: 256px;
+  height: 528px;
+  border-radius: 2.25rem;
+  transition: width var(--device-dur) var(--device-ease),
+              height var(--device-dur) var(--device-ease),
+              padding var(--device-dur) var(--device-ease),
+              border-radius var(--device-dur) var(--device-ease);
+}
+.device-bezel {
+  background: #000;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  border-radius: calc(2.25rem - 4px);
+  transition: padding var(--device-dur) var(--device-ease),
+              border-radius var(--device-dur) var(--device-ease);
+}
+.device-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background: #111;
+  transition: border-radius var(--device-dur) var(--device-ease);
+}
+.device-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity calc(var(--device-dur) * .6) ease;
+}
+.device-switcher:has([value="iphone"]:checked) ~ .devices .device-shot[data-for="iphone"],
+.device-switcher:has([value="ipad"]:checked) ~ .devices .device-shot[data-for="ipad"],
+.device-switcher:has([value="mac"]:checked) ~ .devices .device-shot[data-for="mac"],
+.device-switcher:has([value="watch"]:checked) ~ .devices .device-shot[data-for="watch"] {
+  opacity: 1;
+  transition-delay: calc(var(--device-dur) * .4);
+}
+
+/* iPhone side buttons */
+.device-button {
+  position: absolute;
+  width: 2px;
+  background: var(--device-colour);
+  transition: opacity 200ms ease;
+}
+.device-button.left { left: -2px; border-radius: 2px 0 0 2px; }
+.device-button.right { right: -2px; border-radius: 0 2px 2px 0; }
+.device-switcher:has([value="iphone"]:checked) ~ .devices .device .device-button { transition-delay: var(--device-dur); }
+.device-switcher:not(:has([value="iphone"]:checked)) ~ .devices .device-button { opacity: 0; transition-delay: 0ms; }
+
+/* MacBook base. It grows in width rather than with scaleX, for the same
+   reason as --device-scale. The insets leave room for auto margins to
+   centre it when it is wider than the frame. */
+.device-base {
+  position: absolute;
+  top: 100%;
+  left: -50px;
+  right: -50px;
+  width: calc(200px * var(--device-scale));
+  height: calc(14px * var(--device-scale));
+  margin: -1px auto 0;
+  background: var(--device-base);
+  border-radius: 2px 2px calc(12px * var(--device-scale)) calc(12px * var(--device-scale));
+  opacity: 0;
+  transition: opacity var(--device-dur) var(--device-ease),
+              width var(--device-dur) var(--device-ease),
+              height var(--device-dur) var(--device-ease);
+}
+.device-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: calc(80px * var(--device-scale));
+  height: calc(5px * var(--device-scale));
+  margin: 0 auto;
+  background: color-mix(in srgb, var(--device-base), #000 15%);
+  border-radius: 0 0 calc(6px * var(--device-scale)) calc(6px * var(--device-scale));
+}
+
+/* Per-device geometry, sized to the screenshots' aspect ratios and
+   multiplied by --device-scale */
+.device-switcher:has([value="ipad"]:checked) ~ .devices .device .device-body {
+  width: calc(380px * var(--device-scale));
+  height: calc(495px * var(--device-scale));
+  border-radius: calc(1.75rem * var(--device-scale));
+}
+.device-switcher:has([value="ipad"]:checked) ~ .devices .device .device-bezel {
+  padding: calc(14px * var(--device-scale));
+  border-radius: calc((1.75rem - 4px) * var(--device-scale));
+}
+.device-switcher:has([value="ipad"]:checked) ~ .devices .device .device-screen { border-radius: calc(1rem * var(--device-scale)); }
+
+.device-switcher:has([value="mac"]:checked) ~ .devices .device .device-body {
+  width: calc(460px * var(--device-scale));
+  height: calc(310px * var(--device-scale));
+  border-radius: calc(1rem * var(--device-scale)) calc(1rem * var(--device-scale))
+                 calc(.25rem * var(--device-scale)) calc(.25rem * var(--device-scale));
+}
+.device-switcher:has([value="mac"]:checked) ~ .devices .device .device-bezel {
+  padding: calc(12px * var(--device-scale)) calc(10px * var(--device-scale)) calc(18px * var(--device-scale));
+  border-radius: calc((1rem - 4px) * var(--device-scale)) calc((1rem - 4px) * var(--device-scale)) 0 0;
+}
+.device-switcher:has([value="mac"]:checked) ~ .devices .device .device-screen { border-radius: calc(.35rem * var(--device-scale)); }
+.device-switcher:has([value="mac"]:checked) ~ .devices .device .device-base { width: calc(500px * var(--device-scale)); opacity: 1; }
+
+/* Apple Watch. The bands, crown and side button are pseudo-elements, so
+   pages without a Watch option need no extra markup. The bands sit behind
+   the case: .devices-showcase is the stacking context. */
+.device-body::before,
+.device-body::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  width: 150px;
+  height: 80px;
+  margin: 0 auto;
+  background: var(--device-band);
+  opacity: 0;
+  transition: opacity var(--device-dur) var(--device-ease);
+}
+.device-body::before { bottom: 100%; margin-bottom: -16px; border-radius: 1.5rem 1.5rem 0 0; }
+.device-body::after { top: 100%; margin-top: -16px; border-radius: 0 0 1.5rem 1.5rem; }
+.device-frame::before,
+.device-frame::after {
+  content: "";
+  position: absolute;
+  background: var(--device-colour);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.device-frame::before { /* Digital Crown */
+  top: 72px;
+  right: -7px;
+  width: 9px;
+  height: 40px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--device-colour), #000 10%);
+}
+.device-frame::after { /* side button */
+  top: 140px;
+  right: -3px;
+  width: 4px;
+  height: 52px;
+  border-radius: 0 3px 3px 0;
+}
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-body {
+  width: 232px;
+  height: 270px;
+  border-radius: 3.25rem;
+}
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-bezel {
+  padding: 12px;
+  border-radius: calc(3.25rem - 4px);
+}
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-screen { border-radius: 2.25rem; }
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-body::before,
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-body::after { opacity: 1; }
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-frame::before,
+.device-switcher:has([value="watch"]:checked) ~ .devices .device .device-frame::after {
+  opacity: 1;
+  transition-delay: var(--device-dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .devices,
+  .device-switcher { --device-dur: 0ms; }
+  .device-switcher label { transition: none; }
+}

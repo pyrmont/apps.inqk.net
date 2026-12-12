@@ -14,6 +14,18 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="stylesheet" type="text/css" href="/assets/css/style.css?ver=22" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/devices.css?ver=7" />
+    <style>
+      .devices,
+      .device-switcher {
+        --device-colour: #ec4899;
+        --device-accent: #fff;
+        --device-track: rgba(255, 255, 255, .08);
+        --device-label: #d1d5db;
+        --device-band: #f2ebdd;
+        --device-base: #d6408a;
+      }
+    </style>
   </head>
   <body class="mx-5 bg-purple-950 text-gray-300">
     <div class="container mt-20 mb-5 md:max-w-4xl md:mx-auto">
@@ -30,21 +42,39 @@
           </h2>
         </div>
       </div>
-      <div class="mt-20 md:flex md:items-center">
-        <div class="flex items-center justify-center">
-          <div class="relative">
-            <div class="h-6 w-0.5 rounded-l-sm bg-pink-500 absolute -left-0.5 top-16"></div>
-            <div class="h-8 w-0.5 rounded-l-sm bg-pink-500 absolute -left-0.5 top-28"></div>
-            <div class="h-8 w-0.5 rounded-l-sm bg-pink-500 absolute -left-0.5 top-40"></div>
-            <div class="h-auto w-64 bg-pink-500 rounded-4xl p-1 overflow-hidden">
-              <div class="h-full w-full bg-black rounded-3.5xl overflow-hidden p-2 relative">
-                <img class="rounded-2.5xl" src="/assets/images/listless-screenshot@1x.png?ver=1" srcset="/assets/images/listless-screenshot@2x.png?ver=1 2x, /assets/images/listless-screenshot@3x.png?ver=1 3x" alt="App Screenshot" title="Listless on iPhone"/>
+      <div class="device-switcher">
+        <div role="radiogroup" aria-label="Show Listless on">
+          <input type="radio" name="device" id="show-iphone" value="iphone" checked><label for="show-iphone">iPhone</label>
+          <input type="radio" name="device" id="show-ipad" value="ipad"><label for="show-ipad">iPad</label>
+          <input type="radio" name="device" id="show-mac" value="mac"><label for="show-mac">Mac</label>
+          <input type="radio" name="device" id="show-watch" value="watch"><label for="show-watch">Watch</label>
+        </div>
+      </div>
+      <div class="devices">
+        <div class="devices-showcase">
+          <div class="devices-stage">
+            <div class="device">
+              <div class="device-frame">
+                <div class="device-button left" style="height: 24px; top: 64px"></div>
+                <div class="device-button left" style="height: 32px; top: 112px"></div>
+                <div class="device-button left" style="height: 32px; top: 160px"></div>
+                <div class="device-button right" style="height: 56px; top: 128px"></div>
+                <div class="device-body">
+                  <div class="device-bezel">
+                    <div class="device-screen">
+                      <img class="device-shot" data-for="iphone" src="/assets/images/listless-screenshot@1x.png?ver=1" srcset="/assets/images/listless-screenshot@2x.png?ver=1 2x, /assets/images/listless-screenshot@3x.png?ver=1 3x" alt="Listless on iPhone" title="Listless on iPhone">
+                      <img class="device-shot" data-for="ipad" src="/assets/images/listless-screenshot-ipad@1x.png?ver=1" srcset="/assets/images/listless-screenshot-ipad@2x.png?ver=1 2x, /assets/images/listless-screenshot-ipad@3x.png?ver=1 3x" alt="Listless on iPad" title="Listless on iPad">
+                      <img class="device-shot" data-for="mac" src="/assets/images/listless-screenshot-mac@1x.png?ver=2" srcset="/assets/images/listless-screenshot-mac@2x.png?ver=2 2x, /assets/images/listless-screenshot-mac@3x.png?ver=2 3x" alt="Listless on Mac" title="Listless on Mac">
+                      <img class="device-shot" data-for="watch" src="/assets/images/listless-screenshot-watch@1x.png?ver=1" srcset="/assets/images/listless-screenshot-watch@2x.png?ver=1 2x" alt="Listless on Apple Watch" title="Listless on Apple Watch">
+                    </div>
+                  </div>
+                </div>
               </div>
+              <div class="device-base"></div>
             </div>
-            <div class="h-14 w-0.5 rounded-l-sm bg-pink-500 absolute -right-0.5 top-32"></div>
           </div>
         </div>
-        <div class="mt-20 md:mt-0 md:ml-10">
+        <div class="devices-copy">
         <ol class="font-light leading-normal text-3xl">
           <li class="mb-10">
             <span class="font-semibold mr-2 text-white">What?</span> Listless is a list app for
